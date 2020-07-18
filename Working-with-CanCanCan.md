@@ -1,3 +1,5 @@
+Knock does not automatically work with CanCanCan out of the box. Kindly refer to the code below to make it work:
+
 
 **app/models/ability.rb**
 ```
