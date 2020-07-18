@@ -27,6 +27,21 @@ class ApplicationController < ActionController::API
 end
 ```
 
+In you controller:
+```
+def create
+  options = {}
+  options[:is_collection] = false
+  item = EligibleItem.new(permitted_eligible_items_params)
+  authorize! :create, item  <-- this triggers authorization
+  if item.save
+   render json: EligibleItemSerializer.new(item, options).serialized_json
+  else
+    render json: { errors: item.errors }, status: :not_found
+  end
+end
+```
+
 **Result:**
 ![image](https://user-images.githubusercontent.com/18679035/87853390-238ec000-c93c-11ea-8e21-2d7e3198a512.png)
 
